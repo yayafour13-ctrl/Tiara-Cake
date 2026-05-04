@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="tiaracake.png">
+<title>Tiara Cake – Custom Order</title>
+<!-- Google Fonts & Font Awesome 6 -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+/* ----------------------------------------------
+   RESET & GLOBAL (Rapi & modern)
+---------------------------------------------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--rose-pale);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rose);
+  border-radius: 3px;
+}
+
+/* VARIABLES (palet warna lembut) */
+:root {
+  --rose: #e8a0b0;
+  --rose-deep: #c4697e;
+  --rose-dark: #8b3a50;
+  --rose-light: #f5d6de;
+  --rose-pale: #fdf0f3;
+  --blush: #f9e4ea;
+  --cream: #fdf8f5;
+  --dark: #2a1a1f;
+  --text: #4a3040;
+  --text-muted: #9a7a87;
+  --shadow: rgba(139, 58, 80, 0.12);
+  --transition: all 0.3s ease;
+}
+
+/* ----------------------------------------------
+   NAVBAR (fixed, transparan elegan)
+---------------------------------------------- */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 200;
+  background: rgba(253, 248, 245, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(232, 160, 176, 0.2);
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  transition: box-shadow 0.3s;
+}
+nav.scrolled {
+  box-shadow: 0 4px 30px var(--shadow);
+}
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+.logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+.logo-text span {
+  color: var(--rose-deep);
+  font-style: italic;
+}
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--rose-deep);
+  transition: width 0.3s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--rose-deep);
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.btn-order {
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose-dark));
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 50px;
+  font-family: 'Jost';
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(196, 105, 126, 0.35);
+}
+.btn-order:hover {
+  transform: translateY(-2px);
+}
+.btn-cart {
+  background: transparent;
+  border: 1px solid var(--rose-light);
+  font-size: 1.1rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 40px;
+  cursor: pointer;
+  position: relative;
+  color: var(--rose-dark);
+  transition: var(--transition);
+}
+.btn-cart:hover {
+  background: var(--rose-pale);
+  border-color: var(--rose);
+}
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--rose-deep);
+  color: white;
+  font-size: 0.65rem;
+  border-radius: 30px;
+  padding: 0.1rem 0.4rem;
+  font-weight: bold;
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+}
+.mobile-menu {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  background: var(--cream);
+  z-index: 190;
+  padding: 1.5rem 5%;
+  transform: translateY(-120%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-bottom: 1px solid var(--rose-light);
+  box-shadow: 0 8px 30px var(--shadow);
+}
+.mobile-menu.open {
+  transform: translateY(0);
+}
+.mobile-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.mobile-menu a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rose-light);
+}
+/* ----------------------------------------------
+   SECTION CUSTOM (hero form)
+---------------------------------------------- */
+#custom {
+  background: linear-gradient(135deg, var(--dark) 0%, #3d1a27 100%);
+  padding: 100px 5% 6rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.custom-deco {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.cd1 {
+  width: 400px;
+  height: 400px;
+  background: rgba(232, 160, 176, 0.12);
+  top: -100px;
+  right: -100px;
+}
+.cd2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(201, 169, 110, 0.08);
+  bottom: -80px;
+  left: 10%;
+}
+.custom-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.custom-left {
+  flex: 1;
+}
+
+.section-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.custom-left .section-title {
+  color: white;
+}
+.custom-left .section-title em {
+  color: var(--rose);
+  font-style: italic;
+}
+.section-desc {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-top: 0.75rem;
+  max-width: 480px;
+}
+.custom-left .section-desc {
+  color: rgba(255, 255, 255, 0.6);
+}
+.custom-features {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.custom-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+}
+.custom-feature i {
+  width: 20px;
+  color: var(--rose);
+  font-size: 1rem;
+}
+.custom-feature-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rose);
+  flex-shrink: 0;
+}
+.custom-right {
+  flex-shrink: 0;
+}
+.custom-form {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 160, 176, 0.2);
+  border-radius: 24px;
+  padding: 2rem;
+  width: 500px;
+  max-width: 100%;
+  backdrop-filter: blur(4px);
+}
+
+.form-title {
+  font-family: 'Cormorant Garamond';
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.form-title i {
+  color: var(--rose);
+  font-size: 1.3rem;
+}
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-label {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+.form-control {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(232, 160, 176, 0.2);
+  color: white;
+  padding: 0.40rem 0.80rem;
+  border-radius: 12px;
+  font-family: 'Jost';
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+.form-control:focus {
+  border-color: var(--rose);
+}
+.form-control option {
+  background: var(--dark);
+}
+.btn-form {
+  width: 100%;
+  background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+  color: white;
+  border: none;
+  padding: 0.50rem;
+  border-radius: 12px;
+  font-family: 'Jost';
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-form i {
+  font-size: 1rem;
+}
+.btn-form:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(232, 160, 176, 0.35);
+}
+
+/* dynamic field styling */
+.dynamic-option {
+  animation: fadeSlideUp 0.35s ease forwards;
+  overflow: hidden;
+}
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: rgba(255, 255, 255, 0.65);
+  padding: 5rem 5% 2rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand .flogo {
+  color: white;
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 1rem;
+  font-family: 'Cormorant Garamond';
+  font-weight: 600;
+}
+.footer-brand .flogo span {
+  color: var(--rose);
+  font-style: italic;
+}
+.footer-brand p {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+}
+.soc-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+}
+.soc-btn:hover {
+  background: var(--rose-deep);
+  border-color: var(--rose-deep);
+  transform: translateY(-3px);
+}
+.footer-col h4 {
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.footer-list li a {
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.footer-list li a i {
+  width: 18px;
+  font-size: 0.75rem;
+}
+.footer-list a:hover {
+  color: var(--rose);
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+.footer-bottom a {
+  color: var(--rose);
+  text-decoration: none;
+}
+/* TOAST & BTT */
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+.toast {
+  background: var(--dark);
+  color: white;
+  padding: 0.85rem 1.75rem;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transform: translateY(20px) scale(0.9);
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 30px rgba(42, 26, 31, 0.3);
+  pointer-events: none;
+  white-space: nowrap;
+  border-left: 3px solid var(--rose);
+}
+.toast.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+#btt {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 99;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose-dark));
+  color: white;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(196, 105, 126, 0.45);
+  transition: var(--transition);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#btt.show {
+  opacity: 1;
+  pointer-events: all;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+/* responsive */
+@media (max-width: 768px) {
+  .nav-links,
+  .btn-order {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .custom-content {
+    flex-direction: column;
+  }
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+  .custom-form {
+    width: 100%;
+  }
+  .toast {
+    white-space: normal;
+    text-align: center;
+    max-width: 85vw;
+  }
+}
+</style>
+<link rel="stylesheet" href="cart.css">
+</head>
+<body>
+<nav id="navbar">
+  <a class="logo-wrap" href="index.html">
+    <img src="tiaracake.png" alt="Logo" class="logo-icon">
+    <div class="logo-text">Tiara <span>Cake</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+    <li><a href="menu.html"><i class="fas fa-cake-candles"></i> Menu</a></li>
+    <li><a href="custom.html" class="active"><i class="fas fa-palette"></i> Custom Order</a></li>
+    <li><a href="ulasan.html"><i class="fas fa-star"></i> Ulasan</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-cart" id="cartBtn" onclick="TiaraCart.openCart()" title="Keranjang"><i class="fas fa-shopping-cart"></i> <span id="cartCount" class="cart-badge"></span></button>
+    <button class="btn-order" onclick="document.querySelector('.custom-form').scrollIntoView({behavior:'smooth'})"><i class="fas fa-pen-ruler"></i> Pesan Sekarang</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+    <li><a href="menu.html"><i class="fas fa-cake-candles"></i> Menu Produk</a></li>
+    <li><a href="custom.html"><i class="fas fa-palette"></i> Custom Order</a></li>
+    <li><a href="ulasan.html"><i class="fas fa-comment-dots"></i> Ulasan</a></li>
+  </ul>
+</div>
+<section id="custom">
+  <div class="custom-deco cd1"></div>
+  <div class="custom-deco cd2"></div>
+  <div class="custom-content">
+    <div class="custom-left reveal">
+      <span class="section-eyebrow" style="color:var(--rose-light)"><i class="fas fa-magic" style="margin-right:6px;"></i> Custom Order</span>
+      <h1 class="section-title">Kue Impianmu,<br><em>Kami Wujudkan</em></h1>
+      <p class="section-desc">Dari ulang tahun, pernikahan, sampai corporate event — kami siap membuat kue custom sesuai keinginanmu dengan detail terbaik.</p>
+      <div class="custom-features">
+        <div class="custom-feature"><i class="fas fa-pencil-ruler"></i> Konsultasi desain gratis</div>
+        <div class="custom-feature"><i class="fas fa-calendar-day"></i> Minimal order 1 hari sebelumnya</div>
+        <div class="custom-feature"><i class="fas fa-truck"></i> Tersedia delivery & pick-up</div>
+        <div class="custom-feature"><i class="fas fa-leaf"></i> Bahan premium tanpa pengawet</div>
+        <div class="custom-feature"><i class="fas fa-camera"></i> Foto produk sebelum dikirim</div>
+      </div>
+    </div>
+    <div class="custom-right reveal reveal-delay-2">
+      <div class="custom-form">
+        <div class="form-title"><i class="fas fa-envelope-open-text"></i> Kirim Permintaan</div>
+        <div class="form-group"><label class="form-label"><i class="fas fa-user"></i> Nama Lengkap</label><input class="form-control" type="text" id="customName" placeholder="Tiara Suci Rahmawati"></div>
+        <div class="form-group"><label class="form-label"><i class="fab fa-whatsapp"></i> No. WhatsApp</label><input class="form-control" type="tel" id="customPhone" placeholder="08xxxxxxxxxx"></div>
+        
+        <!-- JENIS KUE dengan event onChange -->
+        <div class="form-group"><label class="form-label"><i class="fas fa-cake"></i> Jenis Kue</label>
+          <select class="form-control" id="cakeTypeSelect">
+            <option value="Kue Ulang Tahun">🎂 Kue Ulang Tahun</option>
+            <option value="Cupcake">🧁 Cupcake</option>
+            <option value="Pastry">🥐 Pastry</option>
+            <option value="Cookies">🍪 Cookies</option>
+            <option value="Roti Artisan">🍞 Roti Artisan</option>
+            <option value="Dessert">🍮 Dessert</option>
+            <option value="Tradisional Cake">🍰 Tradisional Cake</option>
+            <option value="Premium Hampers">🎁 Premium Hampers</option>
+          </select>
+        </div>
+
+        <!-- TEMPAT DINAMIS OPSI TAMBAHAN AKAN MUNCUL DISINI -->
+        <div id="dynamicOptionsContainer" style="transition: all 0.2s;"></div>
+
+        <div class="form-group"><label class="form-label"><i class="fas fa-calendar-alt"></i> Tanggal Acara</label><input class="form-control" type="date" id="eventDate"></div>
+        <div class="form-group"><label class="form-label"><i class="fas fa-map-marker-alt"></i> Alamat Lengkap</label><input class="form-control" type="text" id="addressInput" placeholder="Jl. Demang, Palembang">
+        </div>
+        <div class="form-group"><label class="form-label"><i class="fas fa-comment-dots"></i> Catatan / Desain</label><textarea class="form-control" id="notesArea" rows="3" placeholder="Ceritakan kue impianmu..." style="resize:none"></textarea></div>
+        <button class="btn-form" type="button" onclick="submitOrder()"><i class="fas fa-paper-plane"></i> Kirim Permintaan</button>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="flogo">Tiara <span>Cake</span></span>
+      <p>Toko kue artisan terpercaya di Palembang. Dibuat dengan cinta, disajikan dengan bangga sejak 2019.</p>
+      <div class="footer-socials">
+        <a class="soc-btn" href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+        <a class="soc-btn" href="https://www.tiktok.com/"><i class="fab fa-tiktok"></i></a>
+        <a class="soc-btn" href="https://www.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
+        <a class="soc-btn" href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4><i class="fas fa-sitemap"></i> Halaman</h4><ul class="footer-list"><li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li><li><a href="menu.html"><i class="fas fa-cake-candles"></i> Menu</a></li><li><a href="custom.html"><i class="fas fa-palette"></i> Custom Order</a></li><li><a href="ulasan.html"><i class="fas fa-star"></i> Ulasan</a></li></ul></div>
+    <div class="footer-col"><h4><i class="fas fa-concierge-bell"></i> Layanan</h4><ul class="footer-list"><li><a href="#"><i class="fas fa-ring"></i> Wedding Cake</a></li><li><a href="#"><i class="fas fa-building"></i> Corporate Order</a></li><li><a href="#"><i class="fas fa-shipping-fast"></i> Delivery</a></li><li><a href="#"><i class="fas fa-headset"></i> Konsultasi Gratis</a></li></ul></div>
+    <div class="footer-col"><h4><i class="fas fa-info-circle"></i> Info</h4><ul class="footer-list"><li><a href="#"><i class="fas fa-map-marker-alt"></i> Jl. Demang, Palembang</a></li><li><a href="#"><i class="fas fa-phone-alt"></i> 0812-xxxx-xxxx</a></li><li><a href="#"><i class="fas fa-clock"></i> Buka: 07.00 – 20.00</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span><i class="far fa-copyright"></i> 2025 Tiara Cake. Dibuat dengan 🩷 di Palembang.</span><span><a href="#"><i class="fas fa-lock"></i> Privasi</a> · <a href="#"><i class="fas fa-file-contract"></i> Syarat</a></span></div>
+</footer>
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+<div class="toast-container" id="toastContainer"></div>
+<script src="cart.js"></script>
+<script>
+// Fungsi untuk memunculkan opsi tambahan berdasarkan jenis kue yang dipilih
+function updateDynamicOptions() {
+  const cakeSelect = document.getElementById('cakeTypeSelect');
+  const selectedValue = cakeSelect.value;
+  const container = document.getElementById('dynamicOptionsContainer');
+  if (!container) return;
+  
+  let additionalHtml = '';
+  
+  // Khusus untuk Kue Ulang Tahun, tampilkan opsi tema + ukuran
+  if (selectedValue === 'Kue Ulang Tahun') {
+    additionalHtml = `
+      <div class="dynamic-option" id="optTheme">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-palette"></i> Varian Kue Ulang Tahun</label>
+          <select class="form-control" id="birthdayTheme">
+            <option value="Kue Strawberry">🎂 Strawberry Fantasy Cake</option>
+            <option value="Kue Mahkota">🎂 Princess Crown Cake</option>
+          </select>
+        </div>
+      </div>
+    `;
+  } 
+  else if (selectedValue === 'Cupcake') {
+    additionalHtml = `
+      <div class="dynamic-option">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-palette"></i> Varian Cupcake</label>
+          <select class="form-control" id="cupcakeFlavor">
+              <option value="Cupcake">🧁 Red Velvet Cupcake Box</option>
+              <option value="Cupcake">🧁 Donut Glazed Artisan</option>
+          </select>
+        </div>
+      </div>
+    `;
+  } 
+  else if (selectedValue === 'Pastry') {
+    additionalHtml = `
+      <div class="dynamic-option">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-palette"></i> Varian Pastry</label>
+          <select class="form-control" id="pastryType">
+            <option value="Pastry">🥐 Matcha Shibuya Toast</option>
+            <option value="Pastry">🥐 Croissant Beurre au Chocolat</option>
+          </select>
+        </div>
+      </div>
+    `;
+  }
+  else if (selectedValue === 'Cookies') {
+    additionalHtml = `
+      <div class="dynamic-option">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-palette"></i> Varian Cookies</label>
+          <select class="form-control" id="cookieType">
+            <option value="Cookies">🍪 Artisan Cookie Gift Box</option>
+          </select>
+        </div>
+      </div>
+    `;
+  }
+  else if (selectedValue === 'Roti Artisan') {
+    additionalHtml = `
+      <div class="dynamic-option">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-palette"></i> Varian Roti Artisan</label>
+          <select class="form-control" id="artisanBreadType">
+            <option value="Artisan Bread">🍞 Sourdough Rosemary Bread</option>
+          </select>
+        </div>
+      </div>
+    `;
+  }
+  else if (selectedValue === 'Dessert') {
+    additionalHtml = `
+      <div class="dynamic-option">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-palette"></i> Varian Dessert</label>
+          <select class="form-control" id="dessertType">
+            <option value="Dessert">🍮 Pudding Coklat Lumer</option>
+            <option value="Dessert">🍮 Caramel Pudding</option>
+          </select>
+        </div>
+      </div>
+    `;
+  }
+
+  else if (selectedValue === 'Tradisional Cake') {
+    additionalHtml = `
+      <div class="dynamic-option">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-palette"></i> Varian Tradisional Cake</label>
+          <select class="form-control" id="tradisionalCakeType">
+            <option value="Tradisional">🍰 Klepon Original</option>
+            <option value="Tradisional">🍰 Kue Lapis Legit</option>
+            <option value="Tradisional">🍰 Onde-Onde Kacang Hijau</option>
+          </select>
+        </div>
+      </div>
+    `;
+  }
+  else if (selectedValue === 'Premium Hampers') {
+    additionalHtml = `
+      <div class="dynamic-option">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-palette"></i> Varian Hampers</label>
+          <select class="form-control" id="hampersType">
+            <option value="Hampers">🎁 Premium Hampers Rose Edition</option>
+            <option value="Hampers">🎁 Hampers Cookies</option>
+            <option value="Hampers">🎁 Hampers Cake Mini</option>
+          </select>
+        </div>
+      </div>
+    `;
+  }
+  else {
+    // Untuk pilihan lain (Pastry, Roti Artisan, Dessert, Tradisional, Premium Hampers) bisa memberi field catatan tambahan fleksibel
+    additionalHtml = `
+      <div class="dynamic-option">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-info-circle"></i> Detail ${selectedValue}</label>
+          <input class="form-control" type="text" id="specialRequest" placeholder="Contoh: Rasa, tema, atau detail khusus lainnya">
+        </div>
+      </div>
+    `;
+  }
+  
+  container.innerHTML = additionalHtml;
+  // animasi efek fade (sudah ada kelas dynamic-option)
+  document.querySelectorAll('.dynamic-option').forEach(el => {
+    el.style.animation = 'fadeSlideUp 0.3s ease-out';
+  });
+}
+
+// Event listener untuk perubahan jenis kue
+document.addEventListener('DOMContentLoaded', function() {
+  const cakeSelect = document.getElementById('cakeTypeSelect');
+  if (cakeSelect) {
+    cakeSelect.addEventListener('change', updateDynamicOptions);
+    // Panggil pertama kali agar muncul opsi awal (Kue Ulang Tahun)
+    updateDynamicOptions();
+  }
+});
+
+function showToast(msg) {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<i class="fas fa-heart" style="margin-right:8px; color:var(--rose);"></i> ${msg}`;
+  c.appendChild(t);
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => t.classList.add('show'));
+  });
+  setTimeout(() => {
+    t.classList.remove('show');
+    setTimeout(() => t.remove(), 400);
+  }, 3000);
+}
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Fungsi untuk mengumpulkan detail custom berdasarkan pilihan
+function getCustomDetails() {
+  const cakeType = document.getElementById('cakeTypeSelect').value;
+  let details = `Jenis: ${cakeType}`;
+  
+  if (cakeType === 'Kue Ulang Tahun') {
+    const themeElem = document.getElementById('birthdayTheme');
+    const sizeElem = document.getElementById('cakeSize');
+    const toppingElem = document.getElementById('fillingTopping');
+    const theme = themeElem ? themeElem.value : '-';
+    const size = sizeElem ? sizeElem.value : '-';
+    const topping = toppingElem ? toppingElem.value : '-';
+    details += ` | Tema: ${theme} | Ukuran: ${size} | Topping/Isian: ${topping}`;
+  } 
+  else if (cakeType === 'Cupcake') {
+    const flavor = document.getElementById('cupcakeFlavor')?.value || '-';
+    const qty = document.getElementById('cupcakeQty')?.value || '12';
+    details += ` | Rasa: ${flavor} | Jumlah: ${qty}`;
+  }
+  else if (cakeType === 'Cookies') {
+    const cookie = document.getElementById('cookieType')?.value || '-';
+    details += ` | Varian: ${cookie}`;
+  }
+  else {
+    const special = document.getElementById('specialRequest')?.value || '';
+    if (special) details += ` | Detail: ${special}`;
+  }
+  return details;
+}
+
+function submitOrder() {
+  const name = document.getElementById('customName').value.trim();
+  const phone = document.getElementById('customPhone').value.trim();
+  const eventDate = document.getElementById('eventDate').value;
+  const address = document.getElementById('addressInput').value.trim();
+  const notes = document.getElementById('notesArea').value.trim();
+  const cakeTypeSelectElem = document.getElementById('cakeTypeSelect');
+  const cakeType = cakeTypeSelectElem.value;
+  
+  if (!name || !phone || !eventDate) {
+    showToast('Mohon lengkapi data nama, nomor HP, dan tanggal acara!');
+    return;
+  }
+  if (!address) {
+    showToast('Mohon lengkapi alamat lengkap!');
+    return;
+  }
+  
+  // Ambil detail tambahan
+  const customDescription = getCustomDetails();
+  let cakeLabel = cakeType.replace(/[🎂💍🎁🏢🌸]/g, '').trim();
+  if (!cakeLabel) cakeLabel = 'Kue Spesial';
+  
+  // Lengkapi order notes dengan detail custom yg dinamis
+  const fullNotes = `[${customDescription}]\nCatatan tambahan: ${notes || 'Tidak ada'}`;
+  
+  const customItem = {
+    id: 'custom_' + Date.now(),
+    name: 'Custom Order - ' + cakeLabel,
+    price: 0,         // harga akan di confirm admin
+    emoji: '🎨',
+    variant: customDescription.substring(0, 120),
+    qty: 1
+  };
+  
+  if (typeof TiaraCart !== 'undefined' && TiaraCart.addToCart) {
+    TiaraCart.addToCart(customItem);
+    TiaraCart.setCheckoutInfo({
+      name: name,
+      phone: phone,
+      eventDate: eventDate,
+      address: address,
+      notes: `Custom Order: ${cakeLabel}\nDetail: ${fullNotes}`
+    });
+    TiaraCart.checkout();
+    showToast('✅ Custom order masuk ke keranjang! Silakan lanjutkan pemesanan.');
+  } else {
+    // Fallback simpan ke localStorage sementara
+    let tempOrders = JSON.parse(localStorage.getItem('tempCustomOrders') || '[]');
+    tempOrders.push({ name, phone, cakeType, eventDate, address, notes: fullNotes, date: new Date().toISOString() });
+    localStorage.setItem('tempCustomOrders', JSON.stringify(tempOrders));
+    showToast('✅ Permintaan custom diterima, tim kami akan menghubungi Anda via WhatsApp.');
+    console.log('Custom request:', { name, phone, cakeType, eventDate, address, notes: fullNotes });
+    // reset sederhana opsional
+  }
+}
+
+// observe reveal & scroll effects
+function observeReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+window.addEventListener('scroll', () => {
+  const btt = document.getElementById('btt');
+  if (btt) btt.classList.toggle('show', window.scrollY > 300);
+  const navbar = document.getElementById('navbar');
+  if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 20);
+});
+observeReveal();
+</script>
+</body>
+</html>

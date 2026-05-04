@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiara Cake – Menu Produk</title>
+<link rel="icon" type="image/png" href="tiaracake.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --rose: #e8a0b0;
+  --rose-deep: #c4697e;
+  --rose-dark: #8b3a50;
+  --rose-light: #f5d6de;
+  --rose-pale: #fdf0f3;
+  --blush: #f9e4ea;
+  --cream: #fdf8f5;
+  --mocha: #6b4c3b;
+  --gold: #c9a96e;
+  --dark: #2a1a1f;
+  --text: #4a3040;
+  --text-muted: #9a7a87;
+  --shadow: rgba(139, 58, 80, 0.12);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--rose-pale);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rose);
+  border-radius: 3px;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 200;
+  background: rgba(253, 248, 245, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(232, 160, 176, 0.2);
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  transition: box-shadow 0.3s;
+}
+
+nav.scrolled {
+  box-shadow: 0 4px 30px var(--shadow);
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.logo-text span {
+  color: var(--rose-deep);
+  font-style: italic;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: color 0.3s;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--rose-deep);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--rose-deep);
+}
+
+.nav-links a:hover::after, .nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-order {
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose-dark));
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 50px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(196, 105, 126, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-order:hover {
+  transform: translateY(-2px);
+}
+
+.btn-cart {
+  background: transparent;
+  border: 1px solid var(--rose-light);
+  border-radius: 40px;
+  padding: 0.4rem 0.9rem;
+  font-size: 1rem;
+  cursor: pointer;
+  position: relative;
+  color: var(--rose-deep);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-cart:hover {
+  background: var(--rose-pale);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--rose-deep);
+  color: white;
+  border-radius: 30px;
+  font-size: 0.65rem;
+  padding: 0.1rem 0.45rem;
+  font-weight: bold;
+  min-width: 18px;
+  text-align: center;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  background: var(--cream);
+  z-index: 190;
+  padding: 1.5rem 5%;
+  transform: translateY(-120%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-bottom: 1px solid var(--rose-light);
+  box-shadow: 0 8px 30px var(--shadow);
+}
+
+.mobile-menu.open {
+  transform: translateY(0);
+}
+
+.mobile-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile-menu a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rose-light);
+}
+
+.mobile-menu a i {
+  width: 1.8rem;
+  color: var(--rose-deep);
+}
+
+/* PAGE HERO */
+.page-hero {
+  min-height: 40vh;
+  background-image: url('bg.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 5% 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.page-hero-deco {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.ph1 {
+  width: 400px;
+  height: 400px;
+  background: rgba(232, 160, 176, 0.2);
+  right: -80px;
+  top: -80px;
+}
+
+.ph2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(201, 169, 110, 0.15);
+  left: -60px;
+  bottom: -60px;
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+
+.page-hero-content .section-eyebrow {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.page-hero-content .section-title {
+  color: white;
+}
+
+.page-hero-content .section-title em {
+  color: var(--rose-light);
+}
+
+.page-hero-content .section-desc {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.section-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.15;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--rose-deep);
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-top: 0.75rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* CATEGORIES */
+#categories {
+  background: white;
+  padding: 2rem 5%;
+}
+
+.cat-grid {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.5rem;
+}
+
+.cat-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--rose-pale);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+  width: 120px;
+}
+
+.cat-chip i {
+  font-size: 1.8rem;
+  color: var(--rose-deep);
+}
+
+.cat-chip:hover, .cat-chip.active {
+  border-color: var(--rose-deep);
+  background: var(--blush);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+.cat-chip-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cat-chip.active .cat-chip-label {
+  color: var(--rose-deep);
+}
+
+/* PRODUCTS */
+#products {
+  background: var(--cream);
+  padding: 4rem 5%;
+}
+
+
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.75rem;
+}
+
+.product-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1.5px solid transparent;
+  box-shadow: 0 4px 20px rgba(42, 26, 31, 0.06);
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 60px var(--shadow);
+  border-color: var(--rose-light);
+}
+
+.product-img-wrap {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--blush), var(--rose-pale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.08);
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-best {
+  background: var(--gold);
+  color: white;
+}
+
+.badge-new {
+  background: var(--rose-deep);
+  color: white;
+}
+
+.badge-sale {
+  background: #e87070;
+  color: white;
+}
+
+.badge-pre {
+  background: #a07060;
+  color: white;
+}
+
+
+
+.product-body {
+  padding: 1.25rem;
+}
+
+.product-cat {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+}
+
+.product-name {
+  font-family: 'Cormorant Garamond';
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 0.4rem;
+}
+
+.product-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--dark);
+  margin-bottom: 1rem;
+}
+
+.stars {
+  color: #f5a623;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-price {
+  font-family: 'Cormorant Garamond';
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+}
+
+.product-price-orig {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  margin-left: 0.3rem;
+}
+
+.add-cart-btn {
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose-dark));
+  color: white;
+  border: none;
+  padding: 0.55rem 1.2rem;
+  border-radius: 50px;
+  font-family: 'Jost';
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.add-cart-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(196, 105, 126, 0.4);
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 26, 31, 0.65);
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  padding: 1rem;
+  backdrop-filter: blur(6px);
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.92) translateY(20px);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.modal-overlay.open .modal-box {
+  transform: scale(1) translateY(0);
+}
+
+.modal-img {
+  height: 220px;
+  background: linear-gradient(135deg, var(--blush), var(--rose-pale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px 24px 0 0;
+  position: relative;
+}
+
+.modal-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px 24px 0 0;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(42, 26, 31, 0.15);
+}
+
+.modal-close:hover {
+  background: white;
+  transform: scale(1.1);
+}
+
+.modal-body {
+  padding: 1.75rem;
+}
+
+.modal-category {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+}
+
+.modal-name {
+  font-family: 'Cormorant Garamond';
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 0.75rem;
+}
+
+.modal-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.modal-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.modal-variants-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--dark);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.6rem;
+}
+
+.variant-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.variant-chip {
+  padding: 0.45rem 1rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--rose-light);
+  background: white;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.variant-chip.selected {
+  border-color: var(--rose-deep);
+  background: var(--blush);
+  color: var(--rose-deep);
+}
+
+.modal-qty {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-qty-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--rose-pale);
+  border-radius: 50px;
+  padding: 0.3rem;
+}
+
+.qty-ctrl-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: white;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--rose-deep);
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+.qty-ctrl-btn:hover {
+  background: var(--rose-deep);
+  color: white;
+}
+
+.qty-display {
+  min-width: 30px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.modal-price {
+  font-family: 'Cormorant Garamond';
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  margin-bottom: 1.5rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.modal-add-btn {
+  flex: 1;
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose-dark));
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 14px;
+  font-family: 'Jost';
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 6px 20px rgba(196, 105, 126, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.modal-add-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: rgba(255, 255, 255, 0.65);
+  padding: 5rem 5% 2rem;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand .flogo {
+  color: white;
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 1rem;
+  font-family: 'Cormorant Garamond';
+  font-weight: 600;
+}
+
+.footer-brand .flogo span {
+  color: var(--rose);
+  font-style: italic;
+}
+
+.footer-brand p {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.soc-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+}
+
+.soc-btn:hover {
+  background: var(--rose-deep);
+  border-color: var(--rose-deep);
+  transform: translateY(-3px);
+}
+
+.footer-col h4 {
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-list a {
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-list a i {
+  width: 1.4rem;
+}
+
+.footer-list a:hover {
+  color: var(--rose);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.footer-bottom a {
+  color: var(--rose);
+  text-decoration: none;
+}
+
+/* TOAST */
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.toast {
+  background: var(--dark);
+  color: white;
+  padding: 0.85rem 1.75rem;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transform: translateY(20px) scale(0.9);
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 30px rgba(42, 26, 31, 0.3);
+  pointer-events: none;
+  white-space: nowrap;
+  border-left: 3px solid var(--rose);
+}
+
+.toast.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* BACK TO TOP */
+#btt {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 99;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose-dark));
+  color: white;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(196, 105, 126, 0.45);
+  transition: all 0.3s;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#btt.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* REVEAL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links, .btn-order {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+<link rel="stylesheet" href="cart.css">
+</head>
+<body>
+<nav id="navbar">
+  <a class="logo-wrap" href="index.html">
+    <img src="tiaracake.png" alt="Logo" class="logo-icon">
+    <div class="logo-text">Tiara <span>Cake</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html"><i class="fas fa-home"></i>Beranda</a></li>
+    <li><a href="menu.html" class="active"><i class="fas fa-cake-candles"></i>Menu</a></li>
+    <li><a href="custom.html"><i class="fas fa-palette"></i>Custom Order</a></li>
+    <li><a href="ulasan.html"><i class="fas fa-star"></i>Ulasan</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-cart" id="cartBtn" onclick="TiaraCart.openCart()" title="Keranjang"><i class="fas fa-shopping-cart"></i> <span id="cartCount" class="cart-badge"></span></button>
+    <button class="btn-order" onclick="window.location.href='custom.html'"><i class="fas fa-pen-ruler"></i>Pesan Sekarang</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+    <li><a href="menu.html"><i class="fas fa-cake-candles"></i> Menu Produk</a></li>
+    <li><a href="custom.html"><i class="fas fa-palette"></i> Custom Order</a></li>
+    <li><a href="ulasan.html"><i class="fas fa-comment-dots"></i> Ulasan</a></li>
+  </ul>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-deco ph1"></div>
+  <div class="page-hero-deco ph2"></div>
+  <div class="page-hero-content">
+    <span class="section-eyebrow"><i class="fas fa-utensils"></i> Menu Kami</span>
+    <h1 class="section-title">Produk <em>Pilihan</em></h1>
+    <p class="section-desc">Dibuat segar setiap hari dengan bahan-bahan berkualitas tinggi tanpa pengawet.</p>
+  </div>
+</div>
+
+<div id="categories">
+  <div class="cat-grid">
+    <div class="cat-chip active" onclick="filterCat('semua',this)"><i class="fas fa-th-large"></i><span class="cat-chip-label">Semua</span></div>
+    <div class="cat-chip" onclick="filterCat('cake',this)"><i class="fas fa-birthday-cake"></i><span class="cat-chip-label">Kue Ulang Tahun</span></div>
+    <div class="cat-chip" onclick="filterCat('cupcake',this)"><i class="fas fa-bowl-food"></i><span class="cat-chip-label">Cupcake</span></div>
+    <div class="cat-chip" onclick="filterCat('pastry',this)"><i class="fas fa-bread-slice"></i><span class="cat-chip-label">Pastry</span></div>
+    <div class="cat-chip" onclick="filterCat('cookies',this)"><i class="fas fa-cookie-bite"></i><span class="cat-chip-label">Cookies</span></div>
+    <div class="cat-chip" onclick="filterCat('roti',this)"><i class="fas fa-wheat-awn"></i><span class="cat-chip-label">Roti Artisan</span></div>
+    <div class="cat-chip" onclick="filterCat('dessert',this)"><i class="fas fa-ice-cream"></i><span class="cat-chip-label">Dessert</span></div>
+    <div class="cat-chip" onclick="filterCat('tradisional',this)"><i class="fas fa-egg"></i><span class="cat-chip-label">Tradisional Cake</span></div>
+    <div class="cat-chip" onclick="filterCat('parcel',this)"><i class="fas fa-gift"></i><span class="cat-chip-label">Hampers</span></div>
+  </div>
+</div>
+
+<section id="products">
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="flogo">Tiara <span>Cake</span></span>
+      <p>Toko kue artisan terpercaya di Palembang. Dibuat dengan cinta, disajikan dengan bangga sejak 2019.</p>
+      <div class="footer-socials">
+        <a class="soc-btn" href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+        <a class="soc-btn" href="https://www.tiktok.com/"><i class="fab fa-tiktok"></i></a>
+        <a class="soc-btn" href="https://www.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
+        <a class="soc-btn" href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4><i class="fas fa-sitemap"></i> Halaman</h4><ul class="footer-list"><li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li><li><a href="menu.html"><i class="fas fa-cake-candles"></i> Menu</a></li><li><a href="custom.html"><i class="fas fa-palette"></i> Custom Order</a></li><li><a href="ulasan.html"><i class="fas fa-star"></i> Ulasan</a></li></ul></div>
+    <div class="footer-col"><h4><i class="fas fa-concierge-bell"></i> Layanan</h4><ul class="footer-list"><li><a href="#"><i class="fas fa-shipping-fast"></i> Free Delivery</a></li><li><a href="#"><i class="fas fa-leaf"></i> Bahan Premium</a></li><li><a href="#"><i class="fas fa-palette"></i> Custom Design</a></li><li><a href="#"><i class="fas fa-headset"></i> Respon Cepat</a></li></ul></div>
+    <div class="footer-col"><h4><i class="fas fa-info-circle"></i> Info</h4><ul class="footer-list"><li><a href="#"><i class="fas fa-map-marker-alt"></i> Jl. Demang, Palembang</a></li><li><a href="#"><i class="fas fa-phone-alt"></i> 0812-xxxx-xxxx</a></li><li><a href="#"><i class="fas fa-clock"></i> Buka: 07.00 – 20.00</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span><i class="far fa-copyright"></i> 2025 Tiara Cake. Dibuat dengan 🩷 di Palembang.</span><span><a href="#"><i class="fas fa-lock"></i> Privasi</a> · <a href="#"><i class="fas fa-file-contract"></i> Syarat</a></span></div>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="cart.js"></script>
+<script>
+const products=[
+  {id:1,img:'strawberry.jpeg',name:'Strawberry Fantasy Cake',cat:'cake',catLabel:'Kue Ulang Tahun',desc:'Lapisan chiffon lembut dengan krim strawberry segar & topping buah pilihan.',price:285000,origPrice:320000,rating:4.9,reviews:124,badge:'best',variants:['16cm','20cm','24cm'],emoji:'🍓'},
+  {id:2,img:'redvelvet.jpeg',name:'Red Velvet Cupcake Box',cat:'cupcake',catLabel:'Cupcake',desc:'12 pcs cupcake red velvet dengan frosting cream cheese yang lembut dan creamy.',price:165000,rating:4.8,reviews:87,badge:'best',variants:['6pcs','12pcs','24pcs'],emoji:'🧁'},
+  {id:3,img:'matcha.jpeg',name:'Matcha Shibuya Toast',cat:'pastry',catLabel:'Pastry',desc:'Roti Jepang lembut dipadukan krim matcha premium Uji dan red bean paste.',price:95000,rating:4.7,reviews:203,badge:'',variants:['Reguler','Extra Matcha'],emoji:'🍵'},
+  {id:4,img:'croissant.jpeg',name:'Croissant Beurre au Chocolat',cat:'pastry',catLabel:'Pastry',desc:'Croissant berlapis-lapis dengan tekstur flaky, isi dark chocolate Valrhona.',price:35000,origPrice:42000,rating:4.9,reviews:312,badge:'sale',variants:['Plain','Coklat','Keju'],emoji:'🥐'},
+  {id:5,img:'cookie.jpeg',name:'Artisan Cookie Gift Box',cat:'cookies',catLabel:'Cookies',desc:'Assorted cookies premium dalam box cantik — cocok untuk hadiah dan hampers.',price:145000,rating:4.8,reviews:156,badge:'best',variants:['10pcs','20pcs','30pcs'],emoji:'🍪'},
+  {id:6,img:'hampers.jpeg',name:'Premium Hampers Rose Edition',cat:'parcel',catLabel:'Hampers',desc:'Paket hampers spesial berisi cake, cookies, dan pastry pilihan dalam box premium.',price:385000,rating:5.0,reviews:45,badge:'new',variants:['Small','Medium','Large'],emoji:'🎁'},
+  {id:7,img:'donat.jpeg',name:'Donut Glazed Artisan',cat:'cupcake',catLabel:'Cupcake',desc:'Donut empuk dengan glazing warna-warni dan topping sprinkle, tersedia 6 varian rasa.',price:25000,rating:4.6,reviews:198,badge:'',variants:['Vanila','Strawberry','Coklat','Matcha'],emoji:'🍩'},
+  {id:8,img:'sourdough.jpeg',name:'Sourdough Rosemary Bread',cat:'roti',catLabel:'Roti Artisan',desc:'Roti sourdough dengan fermentasi 24 jam, aroma rosemary segar dan kerak renyah.',price:75000,rating:4.8,reviews:67,badge:'pre',variants:['450gr','900gr'],emoji:'🍞'},
+  {id:9,img:'pudding.jpeg',name:'Pudding Coklat Lumer',cat:'dessert',catLabel:'Dessert',desc:'Pudding coklat premium dengan tekstur lembut dan rasa coklat yang kaya, disajikan dengan whipped cream.',price:55000,rating:4.7,reviews:89,badge:'new',variants:['Single','Double','Triple'],emoji:'🍮'},
+  {id:10,img:'caramel.jpeg',name:'Caramel Pudding',cat:'dessert',catLabel:'Dessert',desc:'Pudding caramel lembut dan creamy dengan saus caramel manis legit, disajikan dingin dan lumer di mulut.',price:65000,rating:4.8,reviews:151,badge:'new',variants:['Single','Double','Triple'],emoji:'🍮'},
+  {id:11,img:'kuelapis.jpeg',name:'Kue Lapis Legit',cat:'tradisional',catLabel:'Tradisional Cake',desc:'Kue lapis legit dengan lapisan cake lembut dan aroma rempah yang khas, manis seimbang dan elegan.',price:85000,rating:4.8,reviews:54,badge:'',variants:['Potong','Box Kecil','Box Besar'],emoji:'🍰'},
+  {id:12,img:'klepon.jpeg',name:'Klepon Original',cat:'tradisional',catLabel:'Tradisional Cake',desc:'Klepon manis dengan gula merah cair, balutan kelapa parut segar, tekstur kenyal yang nikmat.',price:30000,rating:4.7,reviews:76,badge:'best',variants:['6pcs','12pcs','24pcs'],emoji:'🍥'},
+  {id:13,img:'onde.jpeg',name:'Onde-Onde Kacang Hijau',cat:'tradisional',catLabel:'Tradisional Cake',desc:'Onde-onde renyah dengan isian kacang hijau manis dan taburan wijen keemasan.',price:32000,rating:4.8,reviews:83,badge:'new',variants:['6pcs','12pcs','24pcs'],emoji:'🍥'},
+  {id:14,img:'princess.jpeg',name:'Princess Crown Cake',cat:'cake',catLabel:'Kue Ulang Tahun',desc:'Kue ulang tahun bertema mahkota putri dengan lapisan buttercream lembut dan dekorasi bunga fondant elegan.',price:295000,rating:4.9,reviews:68,badge:'best',variants:['16cm','20cm','24cm'],emoji:'👑'},
+  {id:15,img:'hampers-cookies.jpeg',name:'Hampers Cookies',cat:'parcel',catLabel:'Hampers',desc:'Kumpulan cookies premium dalam kemasan hampers elegan untuk hadiah spesial.',price:255000,rating:4.7,reviews:32,badge:'',variants:['Mini','Regular','Family'],emoji:'🍪'},
+  {id:16,img:'hampers-cake-mini.jpeg',name:'Hampers Cake Mini',cat:'parcel',catLabel:'Hampers',desc:'Set hampers berisi mini cake cantik, cocok untuk perayaan kecil dan kejutan manis.',price:275000,rating:4.8,reviews:27,badge:'',variants:['4pcs','6pcs','8pcs'],emoji:'🍰'},
+  {id:17,img:'hampers-dessert.jpeg',name:'Hampers Dessert Box',cat:'parcel',catLabel:'Hampers',desc:'Kotak dessert berisi pudding, pastry, dan camilan manis untuk dibagikan.',price:325000,rating:4.9,reviews:40,badge:'new',variants:['Small','Medium','Large'],emoji:'🍮'},
+  {id:18,img:'hampers-tradisional.jpeg',name:'Hampers Kue Tradisional',cat:'parcel',catLabel:'Hampers',desc:'Hampers elegan yang berisi jajanan tradisional pilihan seperti klepon dan onde-onde.',price:295000,rating:4.8,reviews:38,badge:'',variants:['Mini','Reguler','Premium'],emoji:'🍥'},
+];
+
+let modalQty=1;
+let selectedVariant='';
+
+function fmtPrice(n){
+  return 'Rp '+n.toLocaleString('id-ID');
+}
+
+function showToast(msg){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div');
+  t.className='toast';
+  t.textContent=msg;
+  c.appendChild(t);
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>t.classList.add('show'));
+  });
+  setTimeout(()=>{
+    t.classList.remove('show');
+    setTimeout(()=>t.remove(),400);
+  },3000);
+}
+
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Fungsi untuk mengurutkan produk: best seller di atas, sisanya berdasarkan id
+function sortProductsByBestSeller(productsArray) {
+  return [...productsArray].sort((a, b) => {
+    // Produk dengan badge 'best' diprioritaskan
+    if (a.badge === 'best' && b.badge !== 'best') return -1;
+    if (a.badge !== 'best' && b.badge === 'best') return 1;
+    // Jika sama-sama best atau sama-sama bukan best, urutkan berdasarkan id (atau rating tertinggi)
+    return a.id - b.id;
+  });
+}
+
+function renderProducts(data){
+  const grid=document.getElementById('productsGrid');
+  // Urutkan produk sebelum ditampilkan
+  const sortedData = sortProductsByBestSeller(data);
+  
+  grid.innerHTML=sortedData.map(p=>`
+    <div class="product-card reveal" data-id="${p.id}">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" class="product-img">
+        ${p.badge?`<div class="product-badge badge-${p.badge}">${p.badge==='best'?'<i class="fas fa-crown"></i> Best Seller':p.badge==='new'?'<i class="fas fa-sparkles"></i> Baru':p.badge==='sale'?'<i class="fas fa-tag"></i> Diskon':'<i class="fas fa-clock"></i> Pre-Order'}</div>`:''}
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.catLabel}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-rating"><span class="stars"><i class="fas fa-star"></i></span> ${p.rating} <span style="color:var(--text-muted);font-weight:400">(${p.reviews} ulasan)</span></div>
+        <div class="product-footer">
+          <div><span class="product-price">${fmtPrice(p.price)}</span>${p.origPrice?`<span class="product-price-orig">${fmtPrice(p.origPrice)}</span>`:''}</div>
+          <button class="add-cart-btn" onclick="openModal(${p.id})"><i class="fas fa-plus"></i> Pilih</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+let currentCategory='semua';
+let currentSearch='';
+
+function applyFilters(){
+  const query=currentSearch.trim().toLowerCase();
+  let categoryFiltered;
+  
+  if(currentCategory==='semua'){
+    categoryFiltered = [...products];
+  } else {
+    categoryFiltered = products.filter(p=>p.cat===currentCategory);
+  }
+  
+  // Filter berdasarkan pencarian
+  const result = query ? categoryFiltered.filter(p=>p.name.toLowerCase().includes(query)) : categoryFiltered;
+  
+  renderProducts(result);
+  
+  if(query && !result.length) showToast(`Tidak ada produk dengan "${currentSearch}"`);
+}
+
+function filterCat(cat,el){
+  document.querySelectorAll('.cat-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  currentCategory=cat;
+  applyFilters();
+}
+
+function handleSearchInput(e){
+  currentSearch=e.target.value;
+  applyFilters();
+}
+
+function openModal(id){
+  const p=products.find(x=>x.id===id);
+  if(!p) return;
+  modalQty=1;
+  selectedVariant=p.variants[0];
+  document.getElementById('modalContent').innerHTML=`
+    <div class="modal-img"><img src="${p.img}" alt="${p.name}" class="modal-product-img"></div>
+    <div class="modal-body">
+      <div class="modal-category">${p.catLabel}</div>
+      <div class="modal-name">${p.name}</div>
+      <div class="modal-rating"><span class="stars"><i class="fas fa-star"></i></span> <strong>${p.rating}</strong> <span style="color:var(--text-muted)">(${p.reviews} ulasan)</span></div>
+      <div class="modal-desc">${p.desc}</div>
+      <div class="modal-variants-label"><i class="fas fa-cubes"></i> Pilih Ukuran / Varian</div>
+      <div class="variant-chips">${p.variants.map((v,i)=>`<div class="variant-chip${i===0?' selected':''}" onclick="selectVariant(this,'${v}')">${v}</div>`).join('')}</div>
+      <div class="modal-qty"><span class="modal-qty-label"><i class="fas fa-calculator"></i> Jumlah</span><div class="qty-control"><button class="qty-ctrl-btn" onclick="changeModalQty(-1)">−</button><span class="qty-display" id="modalQtyDisplay">1</span><button class="qty-ctrl-btn" onclick="changeModalQty(1)">+</button></div></div>
+      <div class="modal-price" id="modalPriceDisplay">${fmtPrice(p.price)}</div>
+      <div class="modal-actions">
+        <button class="modal-add-btn" onclick="addToCartFromModal(${p.id})"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+      </div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  window._modalProduct=p;
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function closeModalOutside(e){
+  if(e.target===document.getElementById('modalOverlay')) closeModal();
+}
+
+function selectVariant(el,v){
+  document.querySelectorAll('.variant-chip').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedVariant=v;
+}
+
+function changeModalQty(d){
+  const p=window._modalProduct;
+  modalQty=Math.max(1,modalQty+d);
+  document.getElementById('modalQtyDisplay').textContent=modalQty;
+  document.getElementById('modalPriceDisplay').textContent=fmtPrice(p.price*modalQty);
+}
+
+function addToCartFromModal(id){
+  const p=window._modalProduct;
+  if(!p) return;
+  if(TiaraCart && TiaraCart.addToCart){
+    TiaraCart.addToCart({id:p.id,name:p.name,price:p.price,emoji:p.emoji,variant:selectedVariant,qty:modalQty});
+  } else {
+    showToast(`✅ ${p.name} (${selectedVariant}) ditambahkan ke keranjang!`);
+  }
+  closeModal();
+}
+
+
+function observeReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('btt').classList.toggle('show',window.scrollY>300);
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20);
+});
+
+applyFilters();
+if(TiaraCart && TiaraCart.registerProducts) TiaraCart.registerProducts(products);
+</script>
+</body>
+</html>

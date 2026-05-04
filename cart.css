@@ -1,0 +1,415 @@
+/* ==========================================
+   ROOT VARIABLES (Warna & Tema Utama)
+   ========================================== */
+:root {
+  --rose: #e8a0b0;          /* Warna merah muda lembut */
+  --rose-deep: #c4697e;     /* Warna merah muda tua */
+  --rose-dark: #8b3a50;     /* Warna merah muda gelap */
+  --cream: #fdf8f5;         /* Warna krem untuk latar */
+  --text: #4a3040;          /* Warna teks utama */
+  --text-muted: #9a7a87;    /* Warna teks sekunder */
+  --shadow: rgba(139, 58, 80, 0.12); /* Bayangan elemen */
+}
+
+/* ==========================================
+   TOMBOL KERANJANG (Tombol Add to Cart)
+   ========================================== */
+.btn-cart {
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose-dark));
+  color: white;
+  border: none;
+  padding: 0.55rem 1.2rem;
+  border-radius: 50px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(196, 105, 126, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.btn-cart:hover {
+  transform: translateY(-2px); /* Efek naik saat hover */
+}
+
+/* ==========================================
+   TOMBOL PENCARIAN (Navbar Search Button)
+   ========================================== */
+.nav-search-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(74, 48, 64, 0.18);
+  border-radius: 999px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.3s;
+  padding: 0.45rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-search-btn:hover {
+  color: var(--rose-deep);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================
+   OVERLAY PENCARIAN (Latar belakang gelap)
+   ========================================== */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 26, 31, 0.65);
+  z-index: 450;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  padding: 2rem 1rem;
+  backdrop-filter: blur(6px);
+  padding-top: 100px;
+}
+
+.search-overlay.open {
+  opacity: 1;
+  pointer-events: all; /* Aktif jika kelas 'open' ditambahkan */
+}
+
+/* Kotak pencarian utama */
+.search-box {
+  background: white;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 8px 30px var(--shadow);
+  transform: scale(0.92) translateY(-20px);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-overlay.open .search-box {
+  transform: scale(1) translateY(0); /* Animasi masuk */
+}
+
+/* Input teks pencarian */
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: transparent;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Tombol tutup pencarian */
+.search-close {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0;
+  line-height: 1;
+}
+
+.search-close:hover {
+  color: var(--rose-deep);
+}
+
+/* Area hasil pencarian */
+.search-results {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 500px;
+  max-height: 60vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95) translateY(-10px);
+  transition: all 0.3s;
+  padding: 1rem;
+}
+
+.search-overlay.open .search-results {
+  opacity: 1;
+  pointer-events: all;
+  transform: scale(1) translateY(0);
+}
+
+/* Item hasil pencarian */
+.search-result-item {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(232, 160, 176, 0.3);
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 8px;
+}
+
+.search-result-item:hover {
+  background: rgba(232, 160, 176, 0.1);
+}
+
+.search-result-emoji {
+  font-size: 1.5rem;
+  margin-right: 0.7rem;
+}
+
+.search-result-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.search-result-price {
+  font-size: 0.85rem;
+  color: var(--rose-deep);
+  margin-top: 0.25rem;
+}
+
+/* Pesan jika tidak ada hasil */
+.search-no-results {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ==========================================
+   BADGE KERANJANG (Jumlah item di cart)
+   ========================================== */
+.cart-badge {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--rose-dark);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  min-width: 18px;
+  text-align: center;
+  line-height: 1.3;
+  box-shadow: 0 2px 8px rgba(42, 26, 31, 0.15);
+}
+
+/* ==========================================
+   OVERLAY KERANJANG (Latar belakang gelap)
+   ========================================== */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 26, 31, 0.65);
+  z-index: 450;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  padding: 1rem;
+  backdrop-filter: blur(6px);
+}
+
+.cart-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Kotak utama keranjang */
+.cart-box {
+  background: white;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  transform: scale(0.92) translateY(20px);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.cart-overlay.open .cart-box {
+  transform: scale(1) translateY(0);
+}
+
+/* Tombol tutup keranjang */
+.cart-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(42, 26, 31, 0.15);
+}
+
+.cart-close:hover {
+  background: white;
+  transform: scale(1.1);
+}
+
+/* Konten dalam keranjang */
+.cart-content {
+  padding: 1.75rem;
+}
+
+/* Header keranjang (biasa & mode receipt) */
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.cart-header.receipt-header {
+  background: linear-gradient(135deg, rgba(232, 160, 176, 0.18), rgba(253, 240, 243, 0.9));
+  border-radius: 18px;
+  padding: 1rem;
+}
+
+.cart-header.receipt-header h2 {
+  color: var(--rose-dark);
+}
+
+.cart-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+/* Tombol aksi dalam keranjang */
+.cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cart-btn {
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose-dark));
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 50px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 6px 20px rgba(196, 105, 126, 0.35);
+}
+
+.cart-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Detail receipt (struk pembayaran) */
+.receipt-details-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.receipt-detail-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.65rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(248, 240, 242, 0.85);
+}
+
+.receipt-detail-item span {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.receipt-detail-item strong {
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.receipt-detail-note {
+  grid-template-columns: auto 1fr;
+}
+
+/* Tabel daftar item di keranjang */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.cart-table th,
+.cart-table td {
+  padding: 0.75rem 0.5rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.cart-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cart-table td {
+  font-size: 0.9rem;
+}
+
+.cart-item-name {
+  font-weight: 700;
+}
+
+/* Ringkasan total harga */
+.cart-summary {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* Tombol aksi receipt (cetak, simpan, dll) */
+.receipt-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+/* Pesan jika keranjang kosong */
+.cart-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
